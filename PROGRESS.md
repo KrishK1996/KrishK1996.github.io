@@ -8,6 +8,11 @@ Repo: https://github.com/KrishK1996/KrishK1996.github.io
 
 ---
 
+## 2026-12-15 · Hero photo
+
+- Main page top photo is now the white-shirt portrait (replaces the black t-shirt one). Same file names,
+  `pro-top.jpg` / `pro-top.webp`, so nothing else changed.
+
 ## 2026-12-15 · Wording
 
 - Orbit's last chapter: "A role, a collaboration or a long conversation at 2 a.m.: my inbox is open."

@@ -144,7 +144,7 @@ export default function App() {
               <div className="photo-ring">
                 <picture>
                   <source srcSet="/assets/img/pro-top.webp" type="image/webp" />
-                  <img src="/assets/img/pro-top.jpg" alt="Krishna Kumar in a black t-shirt" width="900" height="900" />
+                  <img src="/assets/img/pro-top.jpg" alt="Krishna Kumar in a white shirt" width="900" height="900" />
                 </picture>
               </div>
               <svg className="orbit orbit-front" viewBox="0 0 400 400" aria-hidden="true">
