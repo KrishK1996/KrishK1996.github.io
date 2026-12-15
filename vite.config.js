@@ -32,6 +32,17 @@ function securityPolicy() {
     apply: 'build',
     configResolved(c) { outDir = c.build.outDir; },
     closeBundle() {
+      // the orbit's own script and styles keep fixed names, so stamp them with a content version:
+      // after an update, browsers fetch the new files at once instead of reusing a cached copy
+      const orbitHtml = path.resolve(outDir, 'orbit/index.html');
+      if (fs.existsSync(orbitHtml)) {
+        let html = fs.readFileSync(orbitHtml, 'utf8');
+        for (const asset of ['assets/css/style.css', 'assets/js/main.js']) {
+          const v = crypto.createHash('sha256').update(fs.readFileSync(path.resolve(outDir, asset))).digest('hex').slice(0, 10);
+          html = html.split(`../${asset}"`).join(`../${asset}?v=${v}"`);
+        }
+        fs.writeFileSync(orbitHtml, html);
+      }
       for (const page of ['index.html', 'orbit/index.html', '404.html']) {
         const file = path.resolve(outDir, page);
         if (!fs.existsSync(file)) continue;

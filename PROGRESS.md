@@ -14,6 +14,8 @@ Repo: https://github.com/KrishK1996/KrishK1996.github.io
   thought that star was still hovered: its orbit stayed highlighted and time slowed almost to a stop for every
   orbit. Now only keyboard focus counts as hovering, and all hover states are cleared when a chapter closes
   (`public/assets/js/main.js`). Verified: stars move about 30px/s after closing again (about 5px/s before).
+- The orbit's script and styles are now stamped with a version at build time (`vite.config.js`), so
+  visitors get updates immediately instead of a cached copy for up to 10 minutes.
 
 ## 2026-12-15 · Polish, phone performance, security, maintenance docs
 

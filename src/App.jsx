@@ -86,7 +86,7 @@ export default function App() {
     window.addEventListener('pageshow', back);
     // fetch the orbit in the background so the hand-over is instant
     const idle = window.requestIdleCallback || ((f) => setTimeout(f, 2500));
-    idle(() => ['/orbit/', '/assets/css/style.css', '/assets/js/main.js'].forEach((href) => {
+    idle(() => ['/orbit/'].forEach((href) => {
       const l = document.createElement('link'); l.rel = 'prefetch'; l.href = href; document.head.appendChild(l);
     }));
     return () => window.removeEventListener('pageshow', back);
