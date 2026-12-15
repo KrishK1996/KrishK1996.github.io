@@ -8,6 +8,11 @@ Repo: https://github.com/KrishK1996/KrishK1996.github.io
 
 ---
 
+## 2026-12-15 · Wording
+
+- Orbit's last chapter: "A role, a collaboration or a long conversation at 2 a.m.: my inbox is open."
+  (no longer limited to retrieval).
+
 ## 2026-12-15 · Fix: orbits froze after closing a chapter
 
 - After a chapter closed, focus was handed back to its star, and focus counted as hovering. The site then
