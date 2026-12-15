@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Krishna Kumar, AI Engineer</title>
+  <meta name="description" content="Krishna Kumar — AI Engineer in Hyderabad. Retrieval-augmented assistants, LLM-powered ranking and the systems around them." />
+  <meta name="theme-color" content="#030308" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Krishna Kumar — AI Engineer" />
+  <meta property="og:description" content="Building systems that retrieve, reason and rank." />
+  <meta property="og:image" content="../assets/img/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <script>
+    (function () { try { var t = localStorage.getItem('kk-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
+  </script>
+</head>
+<body>
+  <canvas id="space" aria-hidden="true"></canvas>
+
+  <!-- ============ THE STAGE: one screen, no scrolling ============ -->
+  <div class="stage" id="stage">
+    <header class="bar">
+      <a href="#" class="logo" id="home" aria-label="Krishna Kumar, back to orbit">kk<span>.</span></a>
+      <div class="bar-right">
+        <a class="pill" href="../assets/resume/Krishna_Kumar_Resume.pdf" download data-resume>Résumé</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch between dark and light" title="Step out of the void">
+          <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="ident">
+      <h1>Krishna Kumar</h1>
+      <p class="ident-role">AI engineer in Hyderabad. I build systems that <span id="rotator">retrieve</span>, and the products around them.</p>
+      <p class="ident-now"><span class="dot-live" aria-hidden="true"></span>Currently at ClearFocus Consulting</p>
+    </div>
+
+    <nav class="orbits" id="orbits" aria-label="Chapters">
+      <button class="star" data-chapter="about" data-tone="dusk" data-orbit="0"><span class="star-core"></span><span class="star-label"><b>About me</b><i>Who is behind the signal</i></span></button>
+      <button class="star" data-chapter="work" data-tone="aurora" data-orbit="1"><span class="star-core"></span><span class="star-label"><b>Current work</b><i>AI engineer at ClearFocus</i></span></button>
+      <button class="star" data-chapter="builds" data-tone="void" data-orbit="2"><span class="star-core"></span><span class="star-label"><b>Builds</b><i>Six things I've made</i></span></button>
+      <button class="star" data-chapter="arsenal" data-tone="arc" data-orbit="3"><span class="star-core"></span><span class="star-label"><b>Arsenal</b><i>The tools in orbit</i></span></button>
+      <button class="star" data-chapter="foundations" data-tone="rose" data-orbit="4"><span class="star-core"></span><span class="star-label"><b>Foundations</b><i>Where it started</i></span></button>
+      <button class="star" data-chapter="offorbit" data-tone="symbiote" data-orbit="5"><span class="star-core"></span><span class="star-label"><b>Off orbit</b><i>What the résumé leaves out</i></span></button>
+    </nav>
+
+    <button class="horizon" id="horizon" data-chapter="contact" aria-label="Open the final chapter: contact">
+      <span class="horizon-label"><b>The final chapter</b><i>Fall in to say hello</i></span>
+    </button>
+
+    <p class="hint">Hover a star to feel the pull. Click one to open it, or fall into the centre for the last chapter.</p>
+
+    <p class="verse" tabindex="0">
+      <span class="verse-hi">सितारों से आगे जहाँ और भी हैं</span>
+      <span class="verse-en">Beyond the stars, there are yet more worlds. — Iqbal</span>
+    </p>
+  </div>
+
+  <!-- ============ CHAPTERS: each opens out of the event horizon ============ -->
+  <main class="chapters" id="chapters">
+
+    <section class="chapter" id="about" data-tone="dusk" aria-labelledby="about-t" role="dialog" aria-modal="true">
+      <div class="chapter-inner">
+        <header class="ch-head"><h2 id="about-t">Signal, not noise</h2><button class="ch-close" data-close>Back to orbit <kbd>Esc</kbd></button></header>
+        <div class="about-grid">
+          <div class="hud" id="hud">
+            <svg class="hud-svg" viewBox="0 0 400 400" aria-hidden="true">
+              <defs><linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--accent)" /><stop offset="100%" stop-color="var(--accent-2)" /></linearGradient></defs>
+              <g class="hud-r1"><circle cx="200" cy="200" r="194" class="hud-ticks" /></g>
+              <g class="hud-r2"><circle cx="200" cy="200" r="182" class="hud-dash" /><path d="M200 18 A182 182 0 0 1 357 109" class="hud-arc" /></g>
+              <g class="hud-r3"><path d="M38 200 A162 162 0 0 1 82 89" class="hud-arc-warm" /><circle cx="200" cy="200" r="170" class="hud-thin" /></g>
+            </svg>
+            <div class="portrait">
+              <picture><source srcset="../assets/img/hero.webp" type="image/webp" /><img src="../assets/img/hero.jpg" alt="Krishna Kumar leaning on a car, looking into the distance" width="1000" height="1000" /></picture>
+            </div>
+          </div>
+          <div class="about-copy">
+            <p class="lede">I'm Krishna, an AI engineer who is happiest at the seam where language meets data.</p>
+            <p>Most of my recent work lives in the unglamorous, decisive middle of applied AI: chunking and embedding knowledge so a model can find it, gating retrieval so it doesn't hallucinate with confidence, scoring relevance without bias and building evaluation sets that tell the truth about whether any of it works.</p>
+            <p>I studied Artificial Intelligence at VJIT, published research on IoT air-quality monitoring, and learned early that a model is only as good as the pipeline, API and interface around it. So I build those too, from FastAPI services and NestJS backends to Flutter apps and Dockerised deployments.</p>
+            <p class="facts">Three LLM providers wired into production. Six services across AI, web, mobile and infrastructure. 92% accuracy on lung CT classification. An 8.87 CGPA in B.Tech Artificial Intelligence.</p>
+          </div>
+        </div>
+        <footer class="ch-foot"><span></span><button data-go="work">Next: Current work</button></footer>
+      </div>
+    </section>
+
+    <section class="chapter" id="work" data-tone="aurora" aria-labelledby="work-t" role="dialog" aria-modal="true">
+      <div class="chapter-inner">
+        <header class="ch-head"><h2 id="work-t">Where I'm orbiting now</h2><button class="ch-close" data-close>Back to orbit <kbd>Esc</kbd></button></header>
+        <article class="role">
+          <div class="role-meta"><span class="mono">Oct 2026 – present</span><span>Hyderabad</span></div>
+          <div class="role-body">
+            <h3>AI Engineer, ClearFocus Consulting Services</h3>
+            <p class="role-intro">Building the intelligence layer of a recruitment and relocation platform that spans a web app, a mobile app and an admin console.</p>
+            <ul class="role-points">
+              <li><b>Grounded assistant (RAG).</b> Designed an assistant over an admin-curated knowledge base — scraping, chunking, embeddings, relevance-gated retrieval and reranking — that answers from its sources and declines rather than inventing.</li>
+              <li><b>Evaluation first.</b> Built an end-to-end evaluation harness of realistic user questions to measure answer fidelity, and fixed embedding batch limits and stale-task recovery in the indexing worker.</li>
+              <li><b>Relevance engine.</b> Engineered a neutral candidate–job relevance score that reads job descriptions, profiles and résumés. It is computed on demand and cached, not recalculated on every change.</li>
+              <li><b>LLM features.</b> Shipped AI rewriting and generation features with provider-agnostic prompts across Groq, Gemini and OpenAI, plus plan-based AI usage quotas.</li>
+              <li><b>End to end.</b> Python and FastAPI AI services, NestJS and PostgreSQL APIs, a React admin portal, a Flutter mobile app taken through Play Store release, Stripe billing, and Docker deployments on AWS with Grafana and Loki observability.</li>
+            </ul>
+          </div>
+        </article>
+        <footer class="ch-foot"><button data-go="about">Previous: About me</button><button data-go="builds">Next: Builds</button></footer>
+      </div>
+    </section>
+
+    <section class="chapter" id="builds" data-tone="void" aria-labelledby="builds-t" role="dialog" aria-modal="true">
+      <div class="chapter-inner">
+        <header class="ch-head"><h2 id="builds-t">Things I've built</h2><button class="ch-close" data-close>Back to orbit <kbd>Esc</kbd></button></header>
+        <ol class="builds">
+          <li class="build">
+            <h3>Grounded knowledge assistant</h3>
+            <p>A retrieval-augmented chatbot that answers from a curated, admin-maintained knowledge base. When nothing clears the relevance threshold, it says so and points the user somewhere useful instead.</p>
+            <p class="build-meta">Python, FastAPI, embeddings, reranking, Gemini, Groq <span class="private">In production, private</span></p>
+          </li>
+          <li class="build">
+            <h3>Candidate–job relevance engine</h3>
+            <p>LLM-assisted scoring that weighs résumés and profiles against job descriptions, designed to be neutral to both sides and cheap to serve.</p>
+            <p class="build-meta">LLMs, NestJS, PostgreSQL, caching <span class="private">In production, private</span></p>
+          </li>
+          <li class="build">
+            <h3>Resume analyzer</h3>
+            <p>Extracts structured candidate information from PDF résumés with Gemini and PyMuPDF, containerised with Docker and deployed on AWS EC2.</p>
+            <p class="build-meta">Gemini, PyMuPDF, Streamlit, Docker, EC2 <a href="https://github.com/KrishK1996/Resume-Analyzer" target="_blank" rel="noopener">View code</a></p>
+          </li>
+          <li class="build">
+            <h3>Lung cancer detection</h3>
+            <p>CT-scan classification with transfer learning (MobileNetV2, InceptionV3, ResNet50) on 1,800+ images: 92% accuracy, 91% precision and 89% recall.</p>
+            <p class="build-meta">CNNs, transfer learning <a href="https://github.com/KrishK1996/Lung-Cancer-Detection-using-Deep-Learning-Models" target="_blank" rel="noopener">View code</a></p>
+          </li>
+          <li class="build">
+            <h3>GANs for art and synthesis</h3>
+            <p>Generator–discriminator networks trained on 5,000+ images. Mode collapse and vanishing gradients were tamed to reach stable convergence within 150 epochs.</p>
+            <p class="build-meta">PyTorch, GANs <a href="https://github.com/KrishK1996/GAN_Model_For_Art_Generation" target="_blank" rel="noopener">View code</a></p>
+          </li>
+          <li class="build">
+            <h3>Crop recommendation</h3>
+            <p>Supervised ML over soil and climate features on 2,200+ samples. Cross-validated ensembles cut false recommendations by 18%, with predictions served in under two seconds.</p>
+            <p class="build-meta">scikit-learn, ensembles, Streamlit <a href="https://github.com/KrishK1996/crop-recommendation-ai" target="_blank" rel="noopener">View code</a></p>
+          </li>
+          <li class="build build-pub">
+            <h3>IoT-based air pollution monitoring system</h3>
+            <p>Published research on the design, implementation and performance evaluation of a real-time air-quality monitoring system, in the International Journal of Novel Research and Development.</p>
+            <p class="build-meta">IJNRD <a href="https://www.ijnrd.org/papers/IJNRD2412202.pdf" target="_blank" rel="noopener">Read the paper</a></p>
+          </li>
+        </ol>
+        <footer class="ch-foot"><button data-go="work">Previous: Current work</button><button data-go="arsenal">Next: Arsenal</button></footer>
+      </div>
+    </section>
+
+    <section class="chapter" id="arsenal" data-tone="arc" aria-labelledby="arsenal-t" role="dialog" aria-modal="true">
+      <div class="chapter-inner">
+        <header class="ch-head"><h2 id="arsenal-t">Everything in orbit</h2><button class="ch-close" data-close>Back to orbit <kbd>Esc</kbd></button></header>
+        <div class="arsenal-grid">
+          <div class="skill-system" id="skillSystem" aria-hidden="true">
+            <div class="mini-hole"></div>
+          </div>
+          <div class="kits">
+            <div class="kit" data-ring="0"><h3>Closest in: LLMs and retrieval</h3><p data-skills>RAG, Embeddings, Reranking, Prompt engineering, LLM evaluation, Groq, Gemini, OpenAI</p></div>
+            <div class="kit" data-ring="1"><h3>Second orbit: machine learning</h3><p data-skills>Python, PyTorch, CNNs, Transfer learning, GANs, scikit-learn, Feature engineering, Pandas, NumPy, Power BI</p></div>
+            <div class="kit" data-ring="2"><h3>Third orbit: backend</h3><p data-skills>FastAPI, Pydantic, NestJS, Node.js, TypeScript, PostgreSQL, Supabase, MongoDB, RabbitMQ, Stripe, SQL, Java</p></div>
+            <div class="kit" data-ring="3"><h3>Fourth orbit: frontend and mobile</h3><p data-skills>React, Vite, Tailwind, Astro, Flutter, Streamlit</p></div>
+            <div class="kit" data-ring="4"><h3>Outer orbit: cloud and operations</h3><p data-skills>Docker, AWS EC2, Nginx, Grafana, Loki, Prometheus, Sentry, Git</p></div>
+          </div>
+        </div>
+        <footer class="ch-foot"><button data-go="builds">Previous: Builds</button><button data-go="foundations">Next: Foundations</button></footer>
+      </div>
+    </section>
+
+    <section class="chapter" id="foundations" data-tone="rose" aria-labelledby="foundations-t" role="dialog" aria-modal="true">
+      <div class="chapter-inner">
+        <header class="ch-head"><h2 id="foundations-t">Foundations</h2><button class="ch-close" data-close>Back to orbit <kbd>Esc</kbd></button></header>
+        <div class="edu-grid">
+          <ol class="timeline">
+            <li><span class="mono">2022 – 2026</span><h3>B.Tech, Artificial Intelligence</h3><p>Vidya Jyothi Institute of Technology, CGPA 8.87</p></li>
+            <li><span class="mono">2020 – 2022</span><h3>Intermediate</h3><p>Sri Chaitanya Junior College, 86%</p></li>
+            <li><span class="mono">Until 2020</span><h3>Schooling</h3><p>Gowtham Model School, CGPA 10.0</p></li>
+            <li><span class="mono">Certified</span><h3>AWS Machine Learning, Cisco Python Essentials 2, Cisco Data Analytics Essentials</h3><p>Also served as Sponsorship Head, leading partnerships, stakeholder communication and events.</p></li>
+          </ol>
+          <figure class="photo">
+            <picture><source srcset="../assets/img/grad.webp" type="image/webp" /><img src="../assets/img/grad.jpg" alt="Krishna Kumar at graduation, VJIT Class of 2026" loading="lazy" width="700" height="933" /></picture>
+            <figcaption>Class of 2026</figcaption>
+          </figure>
+        </div>
+        <footer class="ch-foot"><button data-go="arsenal">Previous: Arsenal</button><button data-go="offorbit">Next: Off orbit</button></footer>
+      </div>
+    </section>
+
+    <section class="chapter" id="offorbit" data-tone="symbiote" aria-labelledby="offorbit-t" role="dialog" aria-modal="true">
+      <div class="chapter-inner">
+        <header class="ch-head"><h2 id="offorbit-t">Off orbit</h2><button class="ch-close" data-close>Back to orbit <kbd>Esc</kbd></button></header>
+        <div class="off-grid">
+          <ul class="orbit-list">
+            <li><span class="glyph" aria-hidden="true">✦</span><p>I look up more than most people, usually past the clouds, toward whatever waits beyond the light.</p></li>
+            <li><span class="glyph" aria-hidden="true">♪</span><p>I tune my voice the way I tune a model: patiently and out loud. There is always a song on loop.</p></li>
+            <li><span class="glyph" aria-hidden="true">⌖</span><p>I hold angles on weekends. Most rounds, and most deadlines, are won by whoever stays calm.</p></li>
+            <li><span class="glyph" aria-hidden="true">◈</span><p>I get lost in long stories, the kind that don't come with a skip button.</p></li>
+            <li><span class="glyph" aria-hidden="true">❝</span><p>I collect words that refuse to translate, and keep a few verses that never will.</p></li>
+          </ul>
+          <figure class="photo">
+            <picture><source srcset="../assets/img/about.webp" type="image/webp" /><img src="../assets/img/about.jpg" alt="Krishna Kumar standing in a garden in the hills" loading="lazy" width="900" height="1428" /></picture>
+            <figcaption>Somewhere quieter than a server room</figcaption>
+          </figure>
+        </div>
+        <footer class="ch-foot"><button data-go="foundations">Previous: Foundations</button><button data-go="contact">Next: The final chapter</button></footer>
+      </div>
+    </section>
+
+    <section class="chapter chapter-final" id="contact" data-tone="void" aria-labelledby="contact-t" role="dialog" aria-modal="true">
+      <div class="chapter-inner">
+        <header class="ch-head"><span></span><button class="ch-close" data-close>Back to orbit <kbd>Esc</kbd></button></header>
+        <div class="final">
+          <figure class="final-face"><picture><source srcset="../assets/img/face.webp" type="image/webp"><img src="../assets/img/face.jpg" alt="Krishna Kumar" width="480" height="480" loading="lazy"></picture></figure>
+          <h2 id="contact-t">Ready? Lock in.</h2>
+          <p class="final-sub">A role, a collaboration or a long conversation about retrieval at 2&nbsp;a.m.: my inbox is open.</p>
+          <button class="mail" id="copyMail" data-mail="krishnakumarum7@gmail.com" aria-label="Copy email address">
+            <span class="mail-text">krishnakumarum7@gmail.com</span>
+            <span class="mail-hint" id="mailHint">Click to copy</span>
+          </button>
+          <ul class="socials">
+            <li><a href="mailto:krishnakumarum7@gmail.com">Email</a></li>
+            <li><a href="https://www.linkedin.com/in/krishna08-kumar" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/KrishK1996" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.instagram.com/_.krishna._7._/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="../assets/resume/Krishna_Kumar_Resume.pdf" download data-resume>Résumé (PDF)</a></li>
+          </ul>
+          <p class="final-foot">© <span id="year">2026</span> Krishna Kumar. Made in the void, Hyderabad.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

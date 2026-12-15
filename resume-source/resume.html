@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Krishna Kumar — Résumé</title>
+<style>
+  @page { size: A4; margin: 12mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 9.5pt/1.4 "Segoe UI", Calibri, Arial, sans-serif; color: #15171c; }
+  h1 { font: 400 25pt/1 Georgia, "Times New Roman", serif; margin: 0; letter-spacing: -.3pt; }
+  .role { font-size: 10pt; letter-spacing: 2pt; text-transform: uppercase; color: #1f6fd1; margin-top: 5px; }
+  .contact { margin-top: 7px; font-size: 8.8pt; color: #444; }
+  .contact a { color: #15171c; text-decoration: none; }
+  .contact span + span::before { content: "·"; margin: 0 7px; color: #aaa; }
+  h2 { font: 600 8.6pt/1 "Segoe UI", Arial, sans-serif; letter-spacing: 1.8pt; text-transform: uppercase; color: #1f6fd1; margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 1px solid #dfe3ea; }
+  p { margin: 0; }
+  .summary { margin-top: 10px; color: #333; }
+  .item { margin-bottom: 7px; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .head b { font-size: 10pt; }
+  .head i { color: #555; font-style: normal; }
+  .date { font-size: 8.6pt; color: #666; white-space: nowrap; }
+  ul { margin: 3px 0 0; padding-left: 14px; }
+  li { margin: 1.5px 0; }
+  li::marker { color: #1f6fd1; }
+  .skills { display: grid; grid-template-columns: 118px 1fr; gap: 3px 10px; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; color: #333; }
+  .tech { color: #666; font-size: 8.6pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+</style>
+</head>
+<body>
+  <h1>Krishna Kumar</h1>
+  <div class="role">AI Engineer</div>
+  <div class="contact">
+    <span>Hyderabad, India</span>
+    <span><a href="mailto:krishnakumarum7@gmail.com">krishnakumarum7@gmail.com</a></span>
+    <span><a href="https://www.linkedin.com/in/krishna08-kumar">linkedin.com/in/krishna08-kumar</a></span>
+    <span><a href="https://github.com/KrishK1996">github.com/KrishK1996</a></span>
+  </div>
+  <p class="summary">AI Engineer with a B.Tech in Artificial Intelligence, building production LLM systems: retrieval-augmented assistants, relevance scoring and LLM-powered product features, plus the services, interfaces and infrastructure they run on. I care about grounded answers, honest evaluation and models that know when not to answer.</p>
+
+  <h2>Experience</h2>
+  <div class="item">
+    <div class="head"><span><b>AI Engineer</b> <i>· ClearFocus Consulting Services, Hyderabad</i></span><span class="date">Oct 2026 – Present</span></div>
+    <ul>
+      <li>Built a retrieval-augmented assistant over an admin-curated knowledge base (web scraping, chunking, embeddings, relevance-gated retrieval at a 0.65 threshold, reranking) that answers from its sources and declines rather than hallucinating.</li>
+      <li>Created an end-to-end evaluation harness of realistic user questions to measure answer fidelity; fixed embedding batch-size limits and stale-task recovery in the indexing worker.</li>
+      <li>Engineered a neutral candidate–job relevance score from job descriptions, profiles and résumés, computed on demand and cached to cut LLM cost.</li>
+      <li>Shipped LLM features (AI text enhancement, job-description generation) with provider-agnostic prompts across Groq, Gemini and OpenAI, with plan-based AI usage quotas.</li>
+      <li>Delivered across the stack: Python/FastAPI AI services, NestJS + PostgreSQL (Supabase, Drizzle) APIs, React admin portal, Flutter mobile app through Play Store release, Stripe subscriptions, Docker deployments on AWS EC2 with Grafana/Loki/Prometheus observability.</li>
+    </ul>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="item">
+    <div class="head"><b>Resume Analyzer</b><span class="tech">Python · Gemini · PyMuPDF · Streamlit · Docker · AWS EC2</span></div>
+    <ul><li>Extracts structured candidate information from PDF résumés with Gemini; containerised and deployed on EC2.</li></ul>
+  </div>
+  <div class="item">
+    <div class="head"><b>Lung Cancer Detection using Deep Learning</b><span class="tech">CNN · Transfer learning · MobileNetV2</span></div>
+    <ul>
+      <li>Classified 1,800+ lung CT images across 4 classes; preprocessing and class balancing reduced imbalance by 40%.</li>
+      <li>Hyperparameter tuning cut validation loss by 18%; reached 92% accuracy, 91% precision and 89% recall.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="head"><b>Synthetic Image Generation with GANs</b><span class="tech">PyTorch · GANs</span></div>
+    <ul><li>Trained a GAN on 5,000+ images; resolved mode collapse and vanishing gradients for stable convergence within 150 epochs (G-loss 2.8 → 0.6, D-loss 1.4 → 0.7).</li></ul>
+  </div>
+  <div class="item">
+    <div class="head"><b>Crop Recommendation System</b><span class="tech">scikit-learn · Ensembles · Streamlit</span></div>
+    <ul><li>Supervised ML on 7 soil and climate features over 2,200+ samples; cross-validation and ensembles reduced false recommendations by 18%, with responses under 2 s.</li></ul>
+  </div>
+
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>LLMs &amp; retrieval</dt><dd>RAG, embeddings, reranking, prompt engineering, LLM evaluation, Groq, Gemini, OpenAI</dd>
+    <dt>Machine learning</dt><dd>Python, PyTorch, CNNs, transfer learning, GANs, scikit-learn, feature engineering, Pandas, NumPy</dd>
+    <dt>Back-end</dt><dd>FastAPI, Pydantic, NestJS, TypeScript, PostgreSQL, Supabase, MongoDB, RabbitMQ, Stripe, SQL, Java</dd>
+    <dt>Front-end &amp; mobile</dt><dd>React, Vite, Tailwind, Astro, Flutter, Streamlit</dd>
+    <dt>Cloud &amp; ops</dt><dd>Docker, AWS EC2, Nginx, Grafana, Loki, Prometheus, Sentry, Git</dd>
+  </dl>
+
+  <div class="two">
+    <div>
+      <h2>Education</h2>
+      <div class="item">
+        <div class="head"><b>B.Tech, Artificial Intelligence</b><span class="date">2022 – 2026</span></div>
+        <p>Vidya Jyothi Institute of Technology · CGPA 8.87</p>
+      </div>
+      <div class="item">
+        <div class="head"><b>Intermediate</b><span class="date">2020 – 2022</span></div>
+        <p>Sri Chaitanya Junior College · 86%</p>
+      </div>
+    </div>
+    <div>
+      <h2>Publication &amp; certifications</h2>
+      <ul style="padding-left:14px;margin:0">
+        <li><b>IoT-Based Air Pollution Monitoring System</b> — IJNRD</li>
+        <li>AWS Machine Learning Certification</li>
+        <li>Cisco Python Essentials 2 · Cisco Data Analytics Essentials</li>
+        <li>Sponsorship Head — partnerships and event coordination</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
