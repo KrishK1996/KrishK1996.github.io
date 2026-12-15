@@ -8,6 +8,13 @@ Repo: https://github.com/KrishK1996/KrishK1996.github.io
 
 ---
 
+## 2026-12-15 · Fix: orbits froze after closing a chapter
+
+- After a chapter closed, focus was handed back to its star, and focus counted as hovering. The site then
+  thought that star was still hovered: its orbit stayed highlighted and time slowed almost to a stop for every
+  orbit. Now only keyboard focus counts as hovering, and all hover states are cleared when a chapter closes
+  (`public/assets/js/main.js`). Verified: stars move about 30px/s after closing again (about 5px/s before).
+
 ## 2026-12-15 · Polish, phone performance, security, maintenance docs
 
 - **Orbit on phones**: no more stutter when a chapter opens or closes. Phones and tablets no longer run two

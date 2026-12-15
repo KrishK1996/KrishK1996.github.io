@@ -273,13 +273,15 @@
     // so the star can't slide out from under the cursor and flicker between states
     o.el.addEventListener('pointerenter', () => { o.hover = true; o.leaving = false; });
     o.el.addEventListener('pointerleave', () => { o.leaving = true; });
-    o.el.addEventListener('focus', () => { o.hover = true; o.leaving = false; });
+    // focus pulls the star only when it comes from the keyboard; when a chapter closes, focus is handed
+    // back to its star in code, and that must not leave the star 'hovered' (it would freeze every orbit)
+    o.el.addEventListener('focus', () => { if (o.el.matches(':focus-visible')) { o.hover = true; o.leaving = false; } });
     o.el.addEventListener('blur', () => { o.hover = false; o.leaving = false; });
     o.el.addEventListener('click', () => fallInto(o.chapter, o));
   });
   horizon.addEventListener('pointerenter', () => { holeHoverTarget = 1; });
   horizon.addEventListener('pointerleave', () => { holeHoverTarget = 0; });
-  horizon.addEventListener('focus', () => { holeHoverTarget = 1; });
+  horizon.addEventListener('focus', () => { if (horizon.matches(':focus-visible')) holeHoverTarget = 1; });
   horizon.addEventListener('blur', () => { holeHoverTarget = 0; });
   horizon.addEventListener('click', () => fallInto('contact', null));
 
@@ -315,6 +317,9 @@
     if (!fromPop && location.hash) history.pushState({}, '', location.pathname + location.search);
     const o = orbits.find((x) => x.chapter === id);
     if (o && !reduced) setTimeout(() => { o.anim = { t0: performance.now(), dur: 1100, dir: -1 }; flare = 0.6; }, 450);
+    // back on the orbit, nothing should still be pulled or glowing from before
+    orbits.forEach((x) => { x.hover = false; x.leaving = false; });
+    holeHoverTarget = 0;
     if (returnFocus && returnFocus.focus) setTimeout(() => returnFocus.focus({ preventScroll: true }), 500);
   }
 
