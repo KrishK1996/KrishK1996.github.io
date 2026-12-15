@@ -290,3 +290,24 @@ h3 { font: 600 1.32rem/1.25 var(--serif); letter-spacing: .005em; }
   body { background: #fff; color: #000; }
   .panel { box-shadow: none; background: none; border: 0; padding: 0; }
 }
+
+/* ---------- "Enter the orbit": the dive (see enterOrbit in App.jsx and the camera in Background.jsx) ---------- */
+.warp-veil {
+  position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--wx, 50%) var(--wy, 50%), color-mix(in srgb, var(--ember) 38%, var(--bg)) 0, var(--bg) 42%);
+}
+body.warping { overflow: hidden; }
+body.warping .warp-veil { opacity: 1; transition: opacity .55s cubic-bezier(.5, 0, .9, .4) .8s; }
+/* everything except the portrait falls away */
+body.warping .top, body.warping .hero-copy, body.warping .glance, body.warping .invite,
+body.warping main > section:not(.hero), body.warping .foot {
+  opacity: 0 !important; scale: .96; transition: opacity .55s, scale .7s;
+}
+/* the portrait swings to the centre of the view and rushes toward you (individual transform properties,
+   so this adds to the 3D tilt instead of replacing it) */
+body.warping .hero-portrait {
+  translate: calc(50vw - var(--wx)) calc(50vh - var(--wy)); scale: 5.5; opacity: 0 !important;
+  transition: translate 1.1s cubic-bezier(.6, 0, .4, 1), scale 1.3s cubic-bezier(.7, 0, .9, .5), opacity .5s .75s;
+}
+/* leaving for the orbit: a soft cross-fade between the two sites where the browser supports it */
+@view-transition { navigation: auto; }

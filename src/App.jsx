@@ -51,6 +51,22 @@ function useSparkBurst() {
   return [fire, layer];
 }
 
+/* "Enter the orbit": dive into the dust disk behind the portrait, then hand over to the orbit site. */
+const WARP_MS = 1350;
+function enterOrbit(e) {
+  if (still || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;   // new tab etc.: just follow the link
+  e.preventDefault();
+  if (document.body.classList.contains('warping')) return;
+  const p = document.querySelector('.photo-ring')?.getBoundingClientRect();
+  const onScreen = p && p.bottom > 0 && p.top < innerHeight;
+  const x = onScreen ? p.left + p.width / 2 : innerWidth / 2, y = onScreen ? p.top + p.height / 2 : innerHeight / 2;
+  const s = document.documentElement.style;
+  s.setProperty('--wx', x + 'px'); s.setProperty('--wy', y + 'px');
+  document.body.classList.add('warping');
+  window.dispatchEvent(new Event('kk-warp'));
+  setTimeout(() => location.assign('/orbit/'), WARP_MS);
+}
+
 export default function App() {
   const [theme, toggleTheme] = useTheme();
   const active = useActiveSection(SECTIONS);
@@ -64,6 +80,18 @@ export default function App() {
     return () => window.removeEventListener('scroll', on);
   }, []);
 
+  useEffect(() => {
+    // coming back with the browser's Back button restores this page as it was mid-dive: undo that
+    const back = (e) => { if (e.persisted) { document.body.classList.remove('warping'); window.dispatchEvent(new Event('kk-warp-reset')); } };
+    window.addEventListener('pageshow', back);
+    // fetch the orbit in the background so the hand-over is instant
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 2500));
+    idle(() => ['/orbit/', '/assets/css/style.css', '/assets/js/main.js'].forEach((href) => {
+      const l = document.createElement('link'); l.rel = 'prefetch'; l.href = href; document.head.appendChild(l);
+    }));
+    return () => window.removeEventListener('pageshow', back);
+  }, []);
+
   const copyMail = async (e) => {
     fire(e);
     try { await navigator.clipboard.writeText(EMAIL); setCopied('Copied to clipboard'); }
@@ -74,6 +102,7 @@ export default function App() {
   return (
     <>
       <Suspense fallback={null}><Background theme={theme} /></Suspense>
+      <div className="warp-veil" aria-hidden="true" />
       <a className="skip" href="#main">Skip to content</a>
 
       <header className={`top ${scrolled ? 'scrolled' : ''}`}>
@@ -125,7 +154,7 @@ export default function App() {
             </Tilt>
             <figcaption className="invite">
               <span>Got a minute? Meet the curious, creative side.</span>
-              <a href="/orbit/">Enter the orbit</a>
+              <a href="/orbit/" onClick={enterOrbit}>Enter the orbit</a>
             </figcaption>
           </motion.figure>
 
@@ -219,8 +248,8 @@ export default function App() {
       </main>
 
       <footer className="foot">
-        <p className="verse" title="Beyond the stars, there are yet more worlds. (Iqbal)"><span lang="hi">सितारों से आगे जहाँ और भी हैं</span></p>
-        <p>© {new Date().getFullYear()} Krishna Kumar. Prefer the scenic route? <a href="/orbit/">Enter the orbit</a>.</p>
+        <p className="verse" title="Antaḥ asti prārambhaḥ: the end is the beginning. (Sanskrit)"><span lang="sa">अन्तः अस्ति प्रारम्भः</span></p>
+        <p>© {new Date().getFullYear()} Krishna Kumar. Prefer the scenic route? <a href="/orbit/" onClick={enterOrbit}>Enter the orbit</a>.</p>
       </footer>
       {sparks}
     </>

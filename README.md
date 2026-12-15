@@ -5,6 +5,8 @@ Two sites in one repo:
 * **Main page**: built with **React, Vite (Node.js), Three.js (React Three Fiber) and Framer Motion**. 3D tilting panels, a live starfield, sparkle, and an interactive arc-reactor skills scene. Live at `https://krishk1996.github.io`.
 * **The orbit** (`public/orbit/`): the black hole experience, plain HTML/CSS/JS. Live at `https://krishk1996.github.io/orbit/`, reached through "Enter the orbit" on the main page.
 
+> **Changing the site later?** Read `MAINTAINING.md` (what to edit, how to check, how to publish). `PROGRESS.md` is the log of what has been built.
+
 ## Running it locally
 
 ```bash

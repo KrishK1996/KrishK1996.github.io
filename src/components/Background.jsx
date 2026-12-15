@@ -4,6 +4,19 @@ import { Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 import { prefersReducedMotion } from '../hooks.js';
 
+/*
+  The way into the orbit: on "Enter the orbit" the camera dives through the gold dust disk behind the
+  portrait, the disk spins up, the view widens like a jump to light speed, and the page hands over.
+*/
+const WARP_MS = 1300;
+const warp = { t0: null };
+if (typeof window !== 'undefined') {
+  window.addEventListener('kk-warp', () => { warp.t0 = performance.now(); });
+  window.addEventListener('kk-warp-reset', () => { warp.t0 = null; });
+}
+const warpK = () => (warp.t0 === null ? 0 : Math.min(1, (performance.now() - warp.t0) / WARP_MS));
+const RING_AT = new THREE.Vector3(4.3, 0.55, -4);
+
 /** A small round, soft-edged dot, so points render as stars rather than squares. */
 let dotTexture;
 function useDot() {
@@ -56,7 +69,7 @@ function DustRing({ color }) {
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     return g;
   }, []);
-  useFrame((_, dt) => { ref.current.rotation.y += dt * 0.05; });
+  useFrame((_, dt) => { const k = warpK(); ref.current.rotation.y += dt * (0.05 + k * k * 3.5); });
   return (
     <group position={[4.3, 0.55, -4]} rotation={[0.42, 0, -0.16]}>
       <points ref={ref} geometry={geometry}>
@@ -68,9 +81,26 @@ function DustRing({ color }) {
 
 /** The camera drifts with the cursor and sinks as the page scrolls: depth without asking for attention. */
 function Rig() {
+  const from = useRef(null);
+  const v = useMemo(() => ({ end: new THREE.Vector3(), look: new THREE.Vector3(), far: new THREE.Vector3() }), []);
   useFrame((state) => {
     const sy = -window.scrollY * 0.0009;                 // a gentle sink, not a ride
     const cam = state.camera;
+    const k = warpK();
+    if (k > 0) {
+      // dive: from wherever the camera is, straight through the hole in the dust disk and beyond it
+      if (!from.current) from.current = cam.position.clone();
+      const e = k * k * (1.6 - 0.6 * k);                 // slow to start, then rushing
+      v.end.set(RING_AT.x, RING_AT.y, RING_AT.z - 2.5);
+      cam.position.lerpVectors(from.current, v.end, e);
+      v.far.set(RING_AT.x, RING_AT.y, -14);
+      v.look.set(0, sy, -4).lerp(v.far, Math.min(1, k * 2.2));
+      cam.lookAt(v.look);
+      cam.fov = 55 + e * 50;                             // the view stretches as it speeds up
+      cam.updateProjectionMatrix();
+      return;
+    }
+    if (from.current) { from.current = null; cam.position.set(0, 0, 9); cam.fov = 55; cam.updateProjectionMatrix(); }   // back from the orbit
     cam.position.x += (state.pointer.x * 0.25 - cam.position.x) * 0.02;
     cam.position.y += (state.pointer.y * 0.15 + sy - cam.position.y) * 0.025;
     cam.lookAt(0, sy, -4);

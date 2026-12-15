@@ -5,6 +5,9 @@
   const root = document.documentElement;
   root.classList.remove('no-js');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // phones and tablets: blur the scene behind an open chapter by drawing it at low resolution
+  // (soft for free) instead of a live CSS blur, which they can't redraw 60 times a second
+  const lowPower = matchMedia('(pointer: coarse)').matches || innerWidth < 900;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const ease = (t) => 1 - Math.pow(1 - t, 3);
@@ -41,9 +44,12 @@
     rx: 0, ry: 0, w: 0, pull: 0, hover: false, anim: null, x: 0, y: 0, flip: null, behind: null,
   }));
 
+  function wantDPR() { return lowPower && openId ? 0.32 : Math.min(devicePixelRatio || 1, 2); }
+  function sizeCanvas(d) { DPR = d; cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+
   function layout() {
-    W = innerWidth; H = innerHeight; DPR = Math.min(devicePixelRatio || 1, 2);
-    cv.width = W * DPR; cv.height = H * DPR;
+    W = innerWidth; H = innerHeight;
+    sizeCanvas(wantDPR());
     mobile = W < 640;
     const tall = mobile || H / W > 1.15;           // phones and portrait tablets: rounder orbits, labels under stars
     document.body.classList.toggle('stacked', tall);
@@ -101,7 +107,12 @@
   document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
 
   /* ---------------- frame ---------------- */
+  let openedAt = 0, skip = 0;
   function frame(now) {
+    // once a chapter has fully opened, the scene behind it is dim and soft: redraw it at a third of the rate
+    if (openId && now - openedAt > 1300 && (++skip % 3)) { requestAnimationFrame(frame); return; }
+    const want = wantDPR();
+    if (want !== DPR) sizeCanvas(want);                       // resize and redraw in the same frame: no flash
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (boot < 1) boot = Math.min(1, boot + dt / 2.2);
     const b = ease(boot);
@@ -289,7 +300,7 @@
   function openChapter(id, push) {
     const ch = chapters[id]; if (!ch) return;
     if (openId && openId !== id) { const cur = chapters[openId]; cur.style.transition = 'none'; cur.classList.remove('open'); void cur.offsetWidth; cur.style.transition = ''; }
-    openId = id;
+    openId = id; openedAt = performance.now();
     document.body.classList.add('is-open');
     ch.classList.add('open'); ch.scrollTop = 0;
     if (push) history.pushState({ ch: id }, '', '#' + id);

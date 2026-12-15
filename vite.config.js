@@ -1,5 +1,8 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
 
 // The orbit (black hole site) is a separate static page in public/orbit/.
 // GitHub Pages serves /orbit/ → orbit/index.html on its own, but Vite's local servers
@@ -17,10 +20,48 @@ function orbitPage() {
   };
 }
 
+// Security headers for every published page. GitHub Pages can't send real HTTP headers, so the policy
+// goes in a <meta> tag, added only to the built pages (the dev server needs inline scripts of its own).
+// Only this site's own scripts may run (plus the small inline theme script on each page, allowed by
+// its exact hash, recomputed on every build), fonts come only from Google Fonts, and the page can't
+// be pointed at another site's code, forms or plugins.
+function securityPolicy() {
+  let outDir;
+  return {
+    name: 'security-policy',
+    apply: 'build',
+    configResolved(c) { outDir = c.build.outDir; },
+    closeBundle() {
+      for (const page of ['index.html', 'orbit/index.html', '404.html']) {
+        const file = path.resolve(outDir, page);
+        if (!fs.existsSync(file)) continue;
+        let html = fs.readFileSync(file, 'utf8');
+        const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)]
+          .map((m) => `'sha256-${crypto.createHash('sha256').update(m[1]).digest('base64')}'`);
+        const csp = [
+          "default-src 'self'",
+          `script-src 'self' ${hashes.join(' ')}`.trim(),
+          "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",   // animations set inline styles
+          "font-src 'self' https://fonts.gstatic.com",
+          "img-src 'self' data: blob:",
+          "connect-src 'self'",
+          "object-src 'none'",
+          "base-uri 'self'",
+          "form-action 'none'",
+          'upgrade-insecure-requests',
+        ].join('; ');
+        const tags = `<meta http-equiv="Content-Security-Policy" content="${csp}" />\n  <meta name="referrer" content="strict-origin-when-cross-origin" />\n  `;
+        html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\s*/g, '').replace(/(<meta charset[^>]*>\s*)/i, `$1${tags}`);
+        fs.writeFileSync(file, html);
+      }
+    },
+  };
+}
+
 // Static build for GitHub Pages. Everything in public/ (the orbit site, photos,
 // résumé PDF, favicon, 404) is copied to dist/ untouched.
 export default defineConfig({
-  plugins: [orbitPage(), react()],
+  plugins: [orbitPage(), react(), securityPolicy()],
   base: '/',
   build: {
     outDir: 'dist',
