@@ -127,7 +127,7 @@ export default function App() {
             <DustName text="Krishna Kumar" className="name" />
             <motion.div className="hero-rest" initial={still ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.9 }}>
               <p className="role">AI engineer in Hyderabad</p>
-              <p className="summary">I build production LLM systems: retrieval-augmented assistants, relevance scoring and LLM-powered product features, plus the services, interfaces and infrastructure they run on. I care about grounded answers, honest evaluation and models that know when not to answer.</p>
+              <p className="summary">I build production LLM systems: retrieval-augmented assistants, relevance scoring and LLM-powered product features, plus the services, interfaces and infrastructure they run on. Before that: deep learning on medical images and GANs, and an IoT air-quality monitor with sensors and ML forecasting. I care about grounded answers, honest evaluation and models that know when not to answer.</p>
               <p className="now"><span className="dot" aria-hidden="true" />AI Engineer at ClearFocus Consulting Services, since October 2026</p>
               <div className="cta">
                 <a className="btn" href={RESUME} download>Download résumé</a>
@@ -211,7 +211,7 @@ export default function App() {
                 {education.map((e) => <li key={e.title}><p className="date">{e.dates}</p><h3>{e.title}</h3><p>{e.place}</p></li>)}
               </ul>
               <h3 className="sub">Publication</h3>
-              <p className="cred"><i>IoT-Based Air Pollution Monitoring System</i>, International Journal of Novel Research and Development (IJNRD). Design, implementation and performance evaluation of a real-time air-quality monitor. <a className="inline" href={links.paper} target="_blank" rel="noopener">Read the paper</a></p>
+              <p className="cred"><i>IoT-Based Air Pollution Monitoring System</i>, International Journal of Novel Research and Development (IJNRD). Design, implementation and performance evaluation of a real-time air-quality monitor: a NodeMCU ESP8266 with DHT11 and MQ-135 sensors streaming to ThingSpeak and Blynk, with Random Forest models predicting heat index, temperature and humidity. <a className="inline" href={links.paper} target="_blank" rel="noopener">Read the paper</a></p>
               <h3 className="sub">Certifications</h3>
               <ul className="creds">{certs.map((c) => <li key={c}>{c}</li>)}</ul>
               <h3 className="sub">Leadership</h3>

@@ -8,6 +8,20 @@ Repo: https://github.com/KrishK1996/KrishK1996.github.io
 
 ---
 
+## 2026-12-16 · IoT skills from the air pollution paper
+
+- New skill group "IoT and embedded" (green, #9be36a): IoT, NodeMCU ESP8266, Arduino IDE, DHT11, MQ-135,
+  ThingSpeak, Blynk. "Random forest" added to machine and deep learning. Taken from the IJNRD paper itself.
+- The publication entry now says what the system was built with.
+- Hero intro now mentions the deep learning and IoT work, so it is visible at the top of the page.
+- Main page only (user's choice): the orbit page was left without the IoT additions.
+
+## 2026-12-16 · Deep learning named explicitly
+
+- The deep learning work was on the site but never called that. Now: "At a glance" focus reads "Retrieval,
+  LLM evaluation, deep learning"; the skill group is "Machine and deep learning" with a "Deep learning" chip;
+  the lung cancer and GAN projects say deep learning in their text and tags. Same on the orbit page.
+
 ## 2026-12-16 · Text selection colour
 
 - Selected text is now accretion-disk gold (the existing `--ember` colour) instead of the browser's default
