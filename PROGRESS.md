@@ -8,6 +8,13 @@ Repo: https://github.com/KrishK1996/KrishK1996.github.io
 
 ---
 
+## 2026-12-16 · Wording pass on the deep learning and IoT text
+
+- Intro sentence reworded to "During my B.Tech I built deep learning models for lung CT scans and image
+  generation, and a published IoT air-quality monitor." (the paper's models estimate, they don't forecast).
+- "At a glance" focus is back to "Retrieval, LLM evaluation, ranking": it describes current work, and deep
+  learning is shown elsewhere. Lung cancer project text no longer repeats "CT"; orbit version has one colon.
+
 ## 2026-12-16 · IoT skills from the air pollution paper
 
 - New skill group "IoT and embedded" (green, #9be36a): IoT, NodeMCU ESP8266, Arduino IDE, DHT11, MQ-135,

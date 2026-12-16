@@ -12,7 +12,7 @@ export const links = {
 };
 
 export const glance = [
-  ['Focus', 'Retrieval, LLM evaluation, deep learning'],
+  ['Focus', 'Retrieval, LLM evaluation, ranking'],
   ['Builds with', 'Python, FastAPI, NestJS, React, Flutter, AWS'],
   ['Education', 'B.Tech in Artificial Intelligence, CGPA 8.87'],
   ['Open to', 'AI and ML engineering roles'],
@@ -36,7 +36,7 @@ export const projects = [
   { title: 'Grounded knowledge assistant', text: 'A retrieval-augmented chatbot that answers only from a curated knowledge base. When nothing clears the relevance threshold, it says so and points the user somewhere useful.', tags: 'Python, FastAPI, embeddings, reranking, Gemini, Groq', badge: 'In production at Worksettle' },
   { title: 'Candidate–job relevance engine', text: 'LLM-assisted scoring that weighs résumés and profiles against job descriptions, neutral to both sides and cheap to serve.', tags: 'LLMs, NestJS, PostgreSQL, caching', badge: 'In production at Worksettle' },
   { title: 'Resume analyzer', text: 'Extracts structured candidate information from PDF résumés with Gemini and PyMuPDF. Containerised with Docker and deployed on AWS EC2.', tags: 'Gemini, PyMuPDF, Streamlit, Docker, EC2', href: 'https://github.com/KrishK1996/Resume-Analyzer' },
-  { title: 'Lung cancer detection', text: 'Deep learning on CT scans: transfer learning on 1,800+ CT images across four classes. Class balancing cut imbalance by 40% and tuning cut validation loss by 18%, reaching 92% accuracy, 91% precision and 89% recall.', tags: 'Deep learning, CNNs, MobileNetV2, InceptionV3, ResNet50', href: 'https://github.com/KrishK1996/Lung-Cancer-Detection-using-Deep-Learning-Models' },
+  { title: 'Lung cancer detection', text: 'Deep learning with transfer learning on 1,800+ lung CT images across four classes. Class balancing cut imbalance by 40% and tuning cut validation loss by 18%, reaching 92% accuracy, 91% precision and 89% recall.', tags: 'Deep learning, CNNs, MobileNetV2, InceptionV3, ResNet50', href: 'https://github.com/KrishK1996/Lung-Cancer-Detection-using-Deep-Learning-Models' },
   { title: 'Synthetic images with GANs', text: 'Trained on 5,000+ images. Resolved mode collapse and vanishing gradients for stable convergence within 150 epochs (generator loss 2.8 to 0.6).', tags: 'Deep learning, PyTorch, GANs', href: 'https://github.com/KrishK1996/GAN_Model_For_Art_Generation' },
   { title: 'Crop recommendation', text: 'Supervised ML on seven soil and climate features over 2,200+ samples. Cross-validated ensembles cut false recommendations by 18%, with responses under two seconds.', tags: 'scikit-learn, ensembles, Streamlit', href: 'https://github.com/KrishK1996/crop-recommendation-ai' },
 ];
