@@ -8,6 +8,12 @@ Repo: https://github.com/KrishK1996/KrishK1996.github.io
 
 ---
 
+## 2026-12-16 · Text selection colour
+
+- Selected text is now accretion-disk gold (the existing `--ember` colour) instead of the browser's default
+  blue, on both the main page (`src/styles.css`) and the orbit (`public/assets/css/style.css`). Dark theme:
+  solid gold with dark text; light theme: a soft gold tint with normal text.
+
 ## 2026-12-15 · Hero photo
 
 - Main page top photo is now the white-shirt portrait (replaces the black t-shirt one). Same file names,

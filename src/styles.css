@@ -34,6 +34,9 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.65
 a { color: inherit; }
 img { max-width: 100%; display: block; }
 h1, h2, h3, p { margin: 0; }
+/* Text selection: accretion-disk gold (ember) instead of the browser's blue */
+::selection { background: var(--ember); color: var(--bg); text-shadow: none; }
+[data-theme="light"] ::selection { background: color-mix(in srgb, var(--ember) 30%, transparent); color: var(--text); }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 .skip { position: absolute; left: -999px; top: .5rem; background: var(--panel-2); padding: .5rem 1rem; z-index: 99; }
 .skip:focus { left: .5rem; }
